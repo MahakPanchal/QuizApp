@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1>Interactive Quiz</h1>
+        <div class="Quiz">
+            <h2 id="question">Question goes here</h2>
+            <div id="answer-buttons">
+                <button class="btn">Answer 1</button>
+                <button class="btn">Answer 2</button>
+                <button class="btn">Answer 3</button>
+                <button class="btn">Answer 4</button>
+        </div>
+       <button id="next-btn">Next</button>
+    </div>
+    </div>
+ <script src="script.js"></script>
+</body>
+</html>
+
+
+    /* ========= RESET ========= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ========= BACKGROUND WITH IMAGE ========= */
+/* Put a professional image in the same folder and name it "bg.jpg" */
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+
+    background-image:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.85)),
+        url("bg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    position: relative;
+    overflow: hidden;
+}
+/* Soft abstract circles for extra professional touch */
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(2px);
+    opacity: 0.76;
+}
+
+body::before {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #2563eb, #0f172a);
+    top: -120px;
+    left: -80px;
+}
+
+body::after {
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, #22c55e, #0f172a);
+    bottom: -180px;
+    right: -120px;
+}
+
+/* Slight top-to-bottom overlay to darken bg if needed */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.9));
+    z-index: 0;
+}
+
+/* ========= MAIN CARD ========= */
+.app {
+    width: 100%;
+    max-width: 740px;
+
+    background: rgba(249, 250, 251, 0.97);
+    border-radius: 24px;
+    padding: 30px 32px 38px;
+
+    box-shadow:
+        0 26px 64px rgba(15, 23, 42, 0.75),
+        0 0 0 1px rgba(148, 163, 184, 0.5);
+
+    position: relative;
+    z-index: 1;
+    animation: cardIn 0.45s ease-out;
+}
+
+/* Decorative gradient line at top of card */
+.app::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    border-radius: 24px 24px 0 0;
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+}
+
+/* ========= HEADING ========= */
+.app h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    text-align: center;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+margin-bottom: 20px;
+}
+
+/* ========= QUIZ AREA ========= */
+.quiz {
+    padding-top: 8px;
+}
+
+/* Question text */
+#question {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* Answers container */
+#answer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ========= ANSWER BUTTONS ========= */
+.btn {
+    width: 100%;
+    padding: 12px 18px;
+
+    background: #ffffff;
+    color: #111827;
+
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+
+    transition:
+        background 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.08s ease;
+}
+
+/* Accent bar on left */
+.btn::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 28px;
+    border-radius: 999px;
+    background: #c7d2fe;
+}
+
+/* Hover (only when enabled) */
+.btn:hover:not([disabled]) {
+    background: linear-gradient(90deg, #ffffff, #eff6ff);
+    border-color: #bfdbfe;
+    box-shadow: 0 18px 36px rgba(37, 99, 235, 0.35);
+    transform: translateY(-1px);
+}
+
+.btn:hover:not([disabled])::before {
+    background: #2563eb;
+}
+
+/* Disabled state */
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.96;
+}
+
+/* ========= NEXT BUTTON ========= */
+#next-btn {
+    display: none;
+
+    margin: 26px auto 0;
+    width: 190px;
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    color: #f9fafb;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow:
+        0 20px 40px rgba(22, 163, 74, 0.55),
+        0 0 0 1px rgba(21, 128, 61, 0.9);
+
+    transition:
+        transform 0.12s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+#next-btn:hover {
+    transform: translateY(-1px) scale(1.01);
+    filter: brightness(1.04);
+    box-shadow:
+        0 24px 48px rgba(22, 163, 74, 0.65),
+        0 0 0 1px rgba(21, 128, 61, 1);
+}
+
+#next-btn:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow:
+        0 14px 30px rgba(22, 163, 74, 0.55),
+        0 0 0 1px rgba(21, 128, 61, 1);
+}
+
+/* ========= CORRECT / INCORRECT STATES ========= */
+.correct {
+    background: linear-gradient(90deg, #ecfdf3, #bbf7d0);
+    color: #14532d;
+    border-color: #22c55e;
+    box-shadow: 0 18px 38px rgba(34, 197, 94, 0.5);
+}
+
+.correct::before {
+    background: #22c55e;
+}
+
+.incorrect {
+    background: linear-gradient(90deg, #fef2f2, #fecaca);
+    color: #7f1d1d;
+    border-color: #ef4444;
+    box-shadow: 0 18px 38px rgba(248, 113, 113, 0.55);
+}
+
+.incorrect::before {
+    background: #ef4444;
+}
+
+/* ========= ANIMATION ========= */
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(26px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 540px) {
+    body {
+        padding: 16px;
+    }
+
+    .app {
+        padding: 22px 18px 26px;
+        border-radius: 18px;
+    }
+
+    .app h1 {
+        font-size: 22px;
+    }
+
+    #question {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    #next-btn {
+        width: 170px;
+        font-size: 13px;
+    }
+}
+
+
+const questions =[
+    {
+        question:" Which of the following cannot be a friend in C++?",
+        answers:[
+            {text:"A function", correct: false},
+            {text:"A class", correct: false},
+            {text:"A member function of another class", correct: false},
+            {text:"An object", correct: true},
+        ]
+    },
+    {
+        question:" Which concept allows a base class pointer to refer to a derived class object in C++?",
+        answers:[
+            {text:"Function Overloading", correct: false},
+            {text:"Operator Overloading", correct: false},
+            {text:"Polymorphism", correct: true},
+            {text:"Data Abstraction", correct: false},
+        ]
+    },
+{
+    question:"Which feature of OOP in C++ helps to reduce code duplication by reusing existing code?",
+        answers:[
+            {text:" Abstraction", correct: false},
+            {text:"Inheritance", correct: true},
+            {text:"Encapsulation", correct: false},
+            {text:"polymorphism", correct: false},
+        ]
+    },
+{
+        question:" What is the default value of a local variable in C++?",
+        answers:[
+            {text:"0", correct: false},
+            {text:"garbage value", correct: true},
+            {text:"Null", correct: false},
+            {text:"False", correct: false},
+        ]
+    },
+{
+        question:" Which data structure is most suitable for implementing recursion?",
+        answers:[
+            {text:"Queue", correct: false},
+            {text:"Stack", correct: true},
+            {text:"Array", correct: false},
+            {text:"Linked list", correct: false},
+        ]
+    },
+    {
+        question:" Which of the following is used to dynamically allocate memory?",
+        answers:[
+            {text:"malloc()", correct: false},
+            {text:"calloc()", correct: false},
+
+            {text:"new", correct: true},
+            {text:"memory()", correct: false},
+        ]
+    },
+ {
+        question:' What will be the result of sizeof("Hello")?' ,
+        answers:[
+            {text:"5", correct: false},
+            {text:"6", correct: true},
+            {text:"7", correct: false},
+            {text:"undefined", correct: false},
+        ]
+    },
+ {
+        question:" Which operator cannot be overloaded in C++?",
+        answers:[
+            {text:"[]", correct: false},
+            {text:"+", correct: false},
+            {text:"::", correct: true},
+            {text:"=", correct: false},
+        ]
+    },
+{
+        question:"What type of polymorphism does function overloading represent?",
+        answers:[
+            {text:"Runtime polymorphism", correct: false},
+            {text:"Compile-time polymorphism", correct: true},
+            {text:"Dynamic polymorphism", correct: false},
+            {text:"Virtual polymorphism", correct: false},
+        ]
+    },
+{
+        question:" A class with at least one pure virtual function is called a:",
+        answers:[
+            {text:"Static class", correct: false},
+            {text:"Abstract class", correct: true},
+            {text:"Template class", correct: false},
+            {text:"Friend class", correct: false},
+        ]
+    
+    }]
+const questionElement = document.getElementById("question");
+const answerButtons = document.getElementById("answer-buttons");
+const nextButton = document.getElementById("next-btn");
+
+let currentQuestionIndex = 0;
+let score = 0;
+
+function startQuiz()
+{
+    currentQuestionIndex=0;
+    score =0;
+    nextButton.innerHTML ="Next";
+    showQuestion();
+
+}
+function showQuestion()
+{
+    resetState();
+    let currentQuestion= questions[currentQuestionIndex];
+    let questionNo =currentQuestionIndex + 1;
+    questionElement.innerHTML= questionNo + ". " + currentQuestion.question;
+
+    currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.classList.add("btn");
+        answerButtons.appendChild(button);
+        if(answer.correct)
+        {
+            button.dataset.correct =answer.correct;
+        }
+        button.addEventListener("click", selectAnswer);
+    });
+}
+
+function resetState()
+{
+    nextButton.style.display = "none";
+    while(answerButtons.firstChild)
+    {
+        answerButtons.removeChild(answerButtons.firstChild);
+    }
+}
+
+function  selectAnswer(e)
+{
+    const selectedBtn = e.target;
+    const isCorrect=selectedBtn.dataset.correct==="true";
+    if(isCorrect)
+    {
+       selectedBtn.classList.add("correct");
+       score++;
+    }else{
+        selectedBtn.classList.add("incorrect");
+    }
+    Array.from(answerButtons.children).forEach(button =>{
+
+        if(button.dataset.correct==="true")
+        {
+            button.classList.add("correct");
+        }
+        button.disabled = true;
+
+    });
+     nextButton.style.display="block";
+}
+function showScore(){
+    resetState();
+    questionElement.innerHTML = `you scored ${score} out of ${questions.length}!`;
+    nextButton.innerHTML = "Play Again";
+    nextButton.style.display = "block";
+}
+function handleNextButton(){
+    currentQuestionIndex++;
+    if(currentQuestionIndex < questions.length)
+    {
+        showQuestion();
+    } 
+    else {
+        showScore();
+    }
+}
+
+nextButton.addEventListener("click", ()=>{
+
+    if(currentQuestionIndex < questions.length)
+    {
+        handleNextButton();
+    }else{
+        startQuiz();
+    }
+});
+startQuiz();
+
+
